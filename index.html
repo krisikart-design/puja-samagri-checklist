@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puja Samagri Checklist – printable list for Ganesh, Lakshmi, Satyanarayan, Shiva puja</title>
+<meta name="description" content="Make a printable puja samagri list: pick the puja, tick what you already have, add your own items and print the shopping list.">
+<style>
+:root{--b:#B23A0E;--a:#F4A300;--soft:#fff3e6;--ink:#1f2333;--mu:#5f6368;--ln:#e3e5ea;--bg:#f7f7fa}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+.c{max-width:900px;margin:0 auto;padding:22px 16px 40px}h1{font-size:1.65rem;line-height:1.25;margin:.2em 0 .25em;color:var(--b)}
+.lead{color:var(--mu);margin:0 0 16px}.card{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:18px;margin:0 0 14px}
+label{display:block;font-weight:600;font-size:.92rem;margin:0 0 6px}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end}
+input,select,textarea{width:100%;padding:10px 12px;font:inherit;border:1px solid #cfd4dc;border-radius:9px;background:#fff}textarea{min-height:120px}
+input:focus,select:focus,textarea:focus,button:focus{outline:2px solid var(--b);outline-offset:1px}
+button{font:inherit;font-weight:700;border:0;border-radius:9px;padding:10px 16px;cursor:pointer;background:var(--b);color:#fff}button.ghost{background:var(--soft);color:var(--b)}
+.big{font-size:2.1rem;font-weight:800;color:var(--b);line-height:1.15}.note{font-size:.88rem;color:var(--mu)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:10px}.stat{background:var(--soft);border-radius:10px;padding:10px 12px}.stat b{display:block;font-size:1.2rem}
+.wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{padding:7px 8px;border:1px solid var(--ln);text-align:left}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.best td{background:#e9f7ee;font-weight:700}
+a{color:var(--b)}.btn{display:inline-block;background:var(--b);color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:9px}.btn.alt{background:var(--a);color:#2a1a00}
+.foot{font-size:.88rem;color:var(--mu);text-align:center;margin-top:18px}.hide{display:none}
+@media print{.noprint{display:none!important}body{background:#fff}.card{border:0;padding:0}.c{max-width:none;padding:0}}
+#ls label{font-weight:500;display:flex;gap:8px;align-items:flex-start;break-inside:avoid;margin:0 0 6px}#ls input{width:auto;margin-top:5px;accent-color:var(--b)}@media print{#ls label.off{display:none}}
+</style>
+</head>
+<body>
+<div class="c">
+<h1>🛕 Puja Samagri Checklist</h1>
+<p class="lead">Pick the puja, untick what you already have at home, add anything your family tradition needs, and print a clean samagri (shopping) list.</p>
+<div class="card noprint"><div class="row"><div><label for="pj">Puja</label><select id="pj"></select></div><div style="grid-column:span 2"><label for="ad">Add your own item</label><input id="ad" maxlength="50" placeholder="e.g. Ganga jal"></div><div><button id="add" type="button">Add</button></div><div><button class="ghost" id="pr" type="button">Print list</button></div></div>
+<p class="note">A common starting list – traditions differ by family, region and priest. Untick items you don't need.</p></div>
+<div class="card"><b id="ttl"></b><div id="ls" style="columns:2 220px;margin-top:10px"></div><p class="note" id="cnt"></p></div>
+<div class="card noprint"><b>From HindusGod</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><a class="btn" href="https://hindusgod.com/mantras-and-stotras/">Mantras & stotras</a> <a class="btn alt" href="https://hindusgod.com/shop/">Tulsi malas & puja items</a> </div></div>
+<p class="foot">Free open-source tool by <a href="https://hindusgod.com/">HindusGod</a>. <a class="noprint" href="https://github.com/krisikart-design/puja-samagri-checklist">Code on GitHub</a></p>
+</div>
+<script>
+(function(){
+var P={
+"Common items":["Picture or idol of the deity","Clean red or yellow cloth for the altar","Kalash (pot) with water","Mango leaves","Coconut","Diya (lamp)","Ghee or oil for the diya","Cotton wicks","Incense sticks / dhoop","Camphor","Roli / kumkum","Haldi (turmeric)","Akshat (unbroken rice)","Flowers and a garland","Betel leaves","Supari (betel nut)","Fruits","Sweets for prasad","Matchbox","Bell","Aarti plate"],
+"Ganesh puja":["Durva grass","Modak or laddoo","Red flowers","Janeu (sacred thread)"],
+"Lakshmi puja (Diwali)":["Lotus flowers (if available)","Coins","Kheel and batashe","Extra diyas","Rangoli colours"],
+"Satyanarayan puja":["Banana leaves","Panchamrit: milk, curd, ghee, honey, sugar","Tulsi leaves","Prasad ingredients: sooji, ghee, sugar, banana","Satyanarayan katha book"],
+"Shiva puja":["Bel patra (bael leaves)","Milk and water for abhishek","Vibhuti / bhasma","White flowers"],
+"Hanuman puja":["Sindoor","Chameli (jasmine) oil","Red cloth","Boondi laddoo","Hanuman Chalisa"],
+"Griha pravesh":["Kalash with water and mango leaves","Coconut","Milk to boil","Rangoli colours","Toran for the door"]
+},$=function(i){return document.getElementById(i)},K="hg-puja-v1",S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+Object.keys(P).filter(function(k){return k!=="Common items"}).forEach(function(k){var o=document.createElement("option");o.textContent=k;$("pj").appendChild(o)});
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function st(){var p=$("pj").value;return S[p]=S[p]||{off:{},extra:[]}}
+function draw(){var p=$("pj").value,s=st(),items=P["Common items"].concat(P[p]).concat(s.extra),on=0;
+$("ls").innerHTML=items.map(function(x){var off=s.off[x];if(!off)on++;return "<label"+(off?" class=off":"")+"><input type=checkbox data-x=\""+esc(x)+"\""+(off?"":" checked")+"> "+esc(x)+"</label>"}).join("");
+$("ttl").textContent="Samagri list – "+p;$("cnt").textContent=on+" items to buy or arrange";localStorage.setItem(K,JSON.stringify(S));}
+$("ls").addEventListener("change",function(e){var x=e.target.dataset.x;if(x!=null){st().off[x]=!e.target.checked;draw();}});
+$("add").addEventListener("click",function(){var v=$("ad").value.trim();if(v){st().extra.push(v);$("ad").value="";draw();}});$("ad").addEventListener("keydown",function(e){if(e.key==="Enter")$("add").click()});
+$("pr").addEventListener("click",function(){window.print()});$("pj").addEventListener("change",draw);draw();
+})();
+</script>
+</body>
+</html>
